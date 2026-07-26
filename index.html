@@ -1,0 +1,1809 @@
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Giorgos Xiros · Web Developer</title>
+    <meta name="description" content="WordPress Developer based in Athens." />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f3efe8;
+        --surface: #ece8e0;
+        --line: #d8d4cc;
+        --dark: #111110;
+        --dark2: #1a1a17;
+        --text: #111110;
+        --muted: #7a7670;
+        --accent: #b85210;
+        --cream: #f9f6f0;
+        --r: 14px;
+        --sans: "Bricolage Grotesque", sans-serif;
+        --serif: "Space Grotesk", sans-serif;
+        --body: "Inter", sans-serif;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--body);
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* ── NAV ─────────────────────────────────────────── */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(243, 239, 232, 0.96);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 36px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        font-family: var(--sans);
+        font-weight: 800;
+        font-size: 14px;
+        letter-spacing: 0.2px;
+        color: var(--text);
+      }
+      .logo-dot {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2px;
+      }
+      .nav-links a {
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding: 7px 13px;
+        border-radius: 8px;
+        transition:
+          color 0.15s,
+          background 0.15s;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+        background: var(--surface);
+      }
+      .burger {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        padding: 6px;
+        border-radius: 8px;
+        transition: background 0.15s;
+        line-height: 0;
+      }
+      .burger:hover {
+        background: var(--surface);
+      }
+
+      /* Drawer */
+      .drawer {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: var(--cream);
+        display: none;
+        flex-direction: column;
+        padding: 24px 28px 40px;
+      }
+      .drawer.open {
+        display: flex;
+      }
+      .d-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 48px;
+      }
+      .d-logo {
+        font-family: var(--sans);
+        font-weight: 800;
+        font-size: 14px;
+        color: var(--text);
+      }
+      .d-logo span {
+        color: var(--accent);
+      }
+      .d-close {
+        background: none;
+        border: none;
+        font-size: 22px;
+        cursor: pointer;
+        color: var(--muted);
+        line-height: 1;
+        padding: 6px;
+      }
+      .drawer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        flex: 1;
+        justify-content: center;
+      }
+      .drawer-links a {
+        font-family: var(--sans);
+        font-size: clamp(34px, 9vw, 52px);
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: -1.5px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        transition: color 0.15s;
+        display: block;
+      }
+      .drawer-links a:hover {
+        color: var(--accent);
+      }
+      .d-sub {
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--muted);
+        margin-top: 40px;
+      }
+
+      /* ── LAYOUT ──────────────────────────────────────── */
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 36px;
+      }
+
+      /* ── HERO ────────────────────────────────────────── */
+      .hero {
+        padding: 100px 0 88px;
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 64px;
+        align-items: end;
+      }
+      .hero-avail {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 28px;
+      }
+      .hero-avail-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #22c55e;
+        flex-shrink: 0;
+      }
+      .hero-h {
+        font-family: var(--serif);
+        font-size: clamp(72px, 12vw, 140px);
+        font-weight: 700;
+        letter-spacing: -4px;
+        line-height: 0.88;
+        color: var(--text);
+        margin-bottom: 28px;
+      }
+      .hero-h em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .hero-desc {
+        font-size: 16px;
+        color: var(--muted);
+        line-height: 1.75;
+        max-width: 420px;
+        margin-bottom: 40px;
+      }
+      .hero-desc strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        font-family: var(--sans);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.1px;
+        padding: 13px 22px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.18s;
+        display: inline-block;
+      }
+      .btn-dark {
+        background: var(--dark);
+        color: var(--cream);
+        border: none;
+      }
+      .btn-dark:hover {
+        background: #000;
+        transform: translateY(-1px);
+      }
+      .btn-outline {
+        background: none;
+        color: var(--text);
+        border: 1.5px solid var(--line);
+      }
+      .btn-outline:hover {
+        border-color: var(--muted);
+      }
+
+      /* Hero right — clean info panel */
+      .hero-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .panel-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+        gap: 16px;
+      }
+      .panel-row:first-child {
+        border-top: 1px solid var(--line);
+      }
+      .panel-label {
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .panel-val {
+        font-family: var(--sans);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text);
+        text-align: right;
+      }
+      .panel-val.live {
+        color: var(--accent);
+      }
+
+      /* ── SECTION ─────────────────────────────────────── */
+      .section {
+        padding: 64px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .s-label {
+        font-family: var(--sans);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 36px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .s-label::after {
+        content: "";
+        height: 1px;
+        background: var(--line);
+        width: 56px;
+      }
+
+      /* ── EXPERIENCE ──────────────────────────────────── */
+      .exp-list {
+        display: flex;
+        flex-direction: column;
+      }
+      .exp-row {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 40px;
+        padding: 32px 0;
+        border-bottom: 1px solid var(--line);
+        align-items: start;
+      }
+      .exp-row:first-child {
+        padding-top: 0;
+      }
+      .exp-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .exp-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 2px;
+      }
+      .exp-period {
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .exp-tag {
+        display: inline-block;
+        width: fit-content;
+        font-family: var(--sans);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        background: var(--accent);
+        color: #fff;
+        padding: 3px 8px;
+        border-radius: 4px;
+      }
+      .exp-role {
+        font-family: var(--serif);
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: var(--text);
+        margin-bottom: 5px;
+      }
+      .exp-company {
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 12px;
+      }
+      .exp-desc {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      /* ── SKILLS ──────────────────────────────────────── */
+      .skills-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 64px;
+      }
+      .skill-group-h {
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .skill-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+      .skill-row:last-child {
+        margin: 0;
+      }
+      .sn {
+        font-family: var(--sans);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        width: 100px;
+        flex-shrink: 0;
+      }
+      .st {
+        flex: 1;
+        height: 2px;
+        background: var(--line);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .sf {
+        height: 100%;
+        background: var(--accent);
+        border-radius: 2px;
+        width: 0;
+        transition: width 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .sp {
+        font-family: var(--sans);
+        font-size: 11px;
+        color: var(--muted);
+        width: 32px;
+        text-align: right;
+        flex-shrink: 0;
+      }
+      .tags-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 40px;
+        padding-top: 32px;
+        border-top: 1px solid var(--line);
+      }
+      .tag {
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 20px;
+        border: 1px solid var(--line);
+        background: var(--cream);
+        color: var(--muted);
+        transition:
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .tag:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+
+      /* ── PROJECTS ────────────────────────────────────── */
+      .proj-shell {
+        background: var(--dark);
+        border-radius: 24px;
+        padding: 44px;
+        margin: 64px 0;
+      }
+      .proj-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 40px;
+      }
+      .proj-head-label {
+        font-family: var(--sans);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(243, 239, 232, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .proj-head-label::after {
+        content: "";
+        height: 1px;
+        background: rgba(243, 239, 232, 0.08);
+        width: 48px;
+      }
+      .proj-head-count {
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        color: rgba(243, 239, 232, 0.18);
+      }
+      .proj-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .pc {
+        background: var(--dark2);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.22s ease;
+      }
+      .pc:hover {
+        transform: translateY(-5px);
+      }
+      .pc-img {
+        height: 320px;
+        position: relative;
+        overflow: hidden;
+        background: #202018;
+        flex-shrink: 0;
+      }
+      .pc-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(0%) brightness(1);
+        transition: transform 0.4s;
+        cursor: pointer;
+      }
+      .pc:hover .pc-img img {
+        transform: scale(1.05);
+      }
+      .pc-ph {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--sans);
+        font-size: 44px;
+        font-weight: 800;
+        letter-spacing: -2px;
+        color: rgba(243, 239, 232, 0.04);
+      }
+      .pc-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        font-family: var(--sans);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        background: var(--accent);
+        color: #fff;
+        padding: 3px 8px;
+        border-radius: 4px;
+      }
+      .pc-body {
+        padding: 24px 24px 26px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .pc-name {
+        font-family: var(--serif);
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+        color: #f3efe8;
+        margin-bottom: 6px;
+        transition: color 0.15s;
+      }
+      .pc:hover .pc-name {
+        color: var(--accent);
+      }
+      .pc-stack {
+        font-family: var(--sans);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        color: rgba(243, 239, 232, 0.25);
+        margin-bottom: 10px;
+      }
+      .pc-desc {
+        font-size: 13px;
+        color: rgba(243, 239, 232, 0.4);
+        line-height: 1.7;
+        flex: 1;
+      }
+      .pc-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 13px;
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        color: var(--accent);
+        transition: opacity 0.15s;
+      }
+      .pc-link:hover {
+        opacity: 0.7;
+      }
+      .pc-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        border: 1px dashed rgba(243, 239, 232, 0.08);
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        color: rgba(243, 239, 232, 0.15);
+        min-height: 190px;
+      }
+
+      /* ── ABOUT ───────────────────────────────────────── */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 240px;
+        gap: 56px;
+        align-items: start;
+      }
+      .about-text p {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.85;
+        margin-bottom: 16px;
+      }
+      .about-text p:last-child {
+        margin: 0;
+      }
+      .about-text strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .about-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .ai-row {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .ai-row:first-child {
+        border-top: 1px solid var(--line);
+      }
+      .ai-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .ai-label {
+        font-family: var(--sans);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .ai-val {
+        font-family: var(--sans);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .ai-val.live {
+        color: var(--accent);
+      }
+
+      /* ── CONTACT ─────────────────────────────────────── */
+      .contact-card {
+        background: var(--dark);
+        border-radius: 24px;
+        padding: 56px;
+        margin: 64px 0 72px;
+        display: grid;
+        grid-template-columns: 1fr 240px;
+        gap: 56px;
+        align-items: start;
+      }
+      .contact-h {
+        font-family: var(--serif);
+        font-size: clamp(36px, 5vw, 56px);
+        font-weight: 700;
+        letter-spacing: -2px;
+        line-height: 0.95;
+        color: #f3efe8;
+        margin-bottom: 12px;
+      }
+      .contact-h em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .contact-sub {
+        font-size: 14px;
+        color: rgba(243, 239, 232, 0.35);
+        line-height: 1.75;
+        margin-bottom: 32px;
+      }
+      .c-rows {
+        display: flex;
+        flex-direction: column;
+      }
+      .c-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(243, 239, 232, 0.07);
+        gap: 12px;
+      }
+      .c-row:first-child {
+        border-top: 1px solid rgba(243, 239, 232, 0.07);
+      }
+      .c-lbl {
+        font-family: var(--sans);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: rgba(243, 239, 232, 0.25);
+        flex-shrink: 0;
+      }
+      .c-val {
+        font-family: var(--sans);
+        font-size: 14px;
+        font-weight: 700;
+        color: #f3efe8;
+        text-align: right;
+        transition: color 0.15s;
+      }
+      a.c-val:hover {
+        color: var(--accent);
+      }
+      .c-socials {
+        display: flex;
+        gap: 7px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .soc {
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        padding: 9px 16px;
+        border-radius: 8px;
+        border: 1px solid rgba(243, 239, 232, 0.1);
+        color: rgba(243, 239, 232, 0.35);
+        transition: all 0.15s;
+      }
+      .soc:hover {
+        border-color: rgba(243, 239, 232, 0.25);
+        color: #f3efe8;
+      }
+      .contact-right {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .cta-primary {
+        background: var(--accent);
+        color: #fff;
+        border-radius: 10px;
+        padding: 13px 18px;
+        font-family: var(--sans);
+        font-weight: 700;
+        transition: opacity 0.15s;
+        display: block;
+      }
+      .cta-primary:hover {
+        opacity: 0.85;
+      }
+      .cta-p-label {
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 3px;
+      }
+      .cta-p-val {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: -0.1px;
+        word-break: break-all;
+      }
+      .cta-sec {
+        background: rgba(243, 239, 232, 0.05);
+        color: rgba(243, 239, 232, 0.4);
+        border: 1px solid rgba(243, 239, 232, 0.08);
+        border-radius: 10px;
+        padding: 13px 18px;
+        font-family: var(--sans);
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+        transition: all 0.15s;
+        display: block;
+      }
+      .cta-sec:hover {
+        color: #f3efe8;
+        border-color: rgba(243, 239, 232, 0.18);
+      }
+
+      /* ── FOOTER ──────────────────────────────────────── */
+      footer {
+        border-top: 1px solid var(--line);
+      }
+      .footer-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 22px 36px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .fl {
+        font-family: var(--sans);
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .fl span {
+        color: var(--accent);
+      }
+      .fr {
+        font-family: var(--sans);
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* ── LIGHTBOX ────────────────────────────────────── */
+      .lb {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.97);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 9999;
+      }
+      .lb.open {
+        display: flex;
+      }
+      .lb > img {
+        max-width: 88vw;
+        max-height: 76vh;
+        object-fit: contain;
+        border-radius: 10px;
+      }
+      .lb-ctrl {
+        display: flex;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .lb-ctrl button {
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        padding: 9px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: none;
+        color: rgba(255, 255, 255, 0.45);
+        border-radius: 7px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .lb-ctrl button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .lb-x {
+        position: absolute;
+        top: 22px;
+        right: 26px;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 22px;
+        cursor: pointer;
+        line-height: 1;
+        transition: color 0.15s;
+      }
+      .lb-x:hover {
+        color: #fff;
+      }
+      .lb-n {
+        font-family: var(--sans);
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.2);
+        margin-top: 10px;
+      }
+
+      /* ── REVEAL ──────────────────────────────────────── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.vis {
+        opacity: 1;
+        transform: none;
+      }
+      .d1 {
+        transition-delay: 0.07s;
+      }
+      .d2 {
+        transition-delay: 0.14s;
+      }
+      .d3 {
+        transition-delay: 0.21s;
+      }
+
+      /* ── RESPONSIVE ──────────────────────────────────── */
+      @media (max-width: 1000px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 48px;
+          padding: 72px 0 64px;
+        }
+        .hero-panel {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0;
+        }
+        .panel-row {
+          grid-column: auto;
+        }
+        .proj-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .about-info {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0;
+        }
+        .ai-row {
+          border-right: none;
+        }
+        .contact-card {
+          grid-template-columns: 1fr;
+          gap: 36px;
+          padding: 44px;
+        }
+        .contact-right {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+        .cta-primary,
+        .cta-sec {
+          flex: 1;
+          min-width: 140px;
+        }
+      }
+      @media (max-width: 700px) {
+        .wrap {
+          padding: 0 22px;
+        }
+        .nav-inner {
+          padding: 0 22px;
+        }
+        .footer-inner {
+          padding: 18px 22px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .burger {
+          display: block;
+        }
+
+        .hero {
+          padding: 52px 0 48px;
+          gap: 36px;
+        }
+        .hero-h {
+          letter-spacing: -2px;
+        }
+        .hero-desc {
+          font-size: 15px;
+        }
+        .hero-panel {
+          grid-template-columns: 1fr;
+        }
+
+        .section {
+          padding: 48px 0;
+        }
+        .exp-row {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          padding: 26px 0;
+        }
+        .exp-meta {
+          flex-direction: row;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .skills-cols {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+
+        .proj-shell {
+          padding: 26px 22px;
+          margin: 48px 0;
+          border-radius: 20px;
+        }
+        .proj-grid {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .pc {
+          position: sticky;
+          margin-bottom: 12px;
+          box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.45);
+          border-radius: 14px;
+          transition: transform 0.2s ease;
+        }
+        .pc:nth-child(1) {
+          top: 70px;
+        }
+        .pc:nth-child(2) {
+          top: 82px;
+        }
+        .pc:nth-child(3) {
+          top: 94px;
+        }
+        .pc:nth-child(4) {
+          top: 106px;
+        }
+        .pc:nth-child(5) {
+          top: 118px;
+        }
+        .pc-img {
+          height: 220px;
+        }
+        .pc-body {
+          padding: 20px;
+        }
+        .pc-name {
+          font-size: 16px;
+        }
+        .pc-empty {
+          position: relative;
+          min-height: 60px;
+          margin-bottom: 0;
+          box-shadow: none;
+          top: unset;
+        }
+
+        .about-info {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-card {
+          padding: 32px 24px;
+          margin: 48px 0 56px;
+          border-radius: 20px;
+          gap: 28px;
+        }
+        .contact-h {
+          letter-spacing: 0;
+        }
+        .contact-right {
+          flex-direction: column;
+        }
+        .cta-primary,
+        .cta-sec {
+          flex: none;
+        }
+        .c-val {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 420px) {
+        .wrap {
+          padding: 0 18px;
+        }
+        .nav-inner {
+          padding: 0 18px;
+        }
+        .footer-inner {
+          padding: 16px 18px;
+        }
+        .hero-h {
+          font-size: clamp(52px, 14vw, 72px);
+          letter-spacing: -2px;
+        }
+        .hero-panel {
+          grid-template-columns: 1fr;
+        }
+        .proj-shell {
+          padding: 20px 16px;
+          border-radius: 16px;
+        }
+        .contact-card {
+          padding: 26px 20px;
+          border-radius: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-inner">
+        <div class="logo">GIORGOS XIROS<span class="logo-dot">.</span></div>
+        <div class="nav-links">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#certifications">Πιστοποιήσεις</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="burger" onclick="openD()" aria-label="Menu">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 22 22"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect
+              x="1"
+              y="1"
+              width="8.5"
+              height="8.5"
+              rx="2.5"
+              fill="currentColor"
+            />
+            <rect
+              x="12.5"
+              y="1"
+              width="8.5"
+              height="8.5"
+              rx="2.5"
+              fill="var(--accent)"
+            />
+            <rect
+              x="1"
+              y="12.5"
+              width="8.5"
+              height="8.5"
+              rx="2.5"
+              fill="currentColor"
+            />
+            <rect
+              x="12.5"
+              y="12.5"
+              width="8.5"
+              height="8.5"
+              rx="2.5"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="drawer" id="drawer">
+      <div class="d-bar">
+        <div class="d-logo">GIORGOS XIROS<span>.</span></div>
+        <button class="d-close" onclick="closeD()">&#10005;</button>
+      </div>
+      <div class="drawer-links">
+        <a href="#experience" onclick="closeD()">Experience</a>
+        <a href="#projects" onclick="closeD()">Projects</a>
+        <a href="#certifications" onclick="closeD()">Πιστοποιήσεις</a>
+        <a href="#about" onclick="closeD()">About</a>
+        <a href="#contact" onclick="closeD()">Contact</a>
+      </div>
+      <div class="d-sub">Web Developer &middot; Athens, Greece</div>
+    </div>
+
+    <div class="wrap">
+      <!-- HERO -->
+      <div class="hero reveal">
+        <div class="hero-left">
+          <div class="hero-avail">
+            <div class="hero-avail-dot"></div>
+            Available for work &middot; Athens
+          </div>
+          <h1 class="hero-h">Giorgos<br /><em>Xiros.</em></h1>
+          <p class="hero-desc">
+            Αναπτύσσω <strong>ιστοσελίδες και e-shops σε WordPress</strong>,
+            σχεδιάζω καμπάνιες <strong>Google Ads</strong> και χτίζω
+            <strong>αυτοματισμούς με AI</strong> που εξοικονομούν χρόνο και
+            αυξάνουν την απόδοση.
+          </p>
+          <div class="hero-actions">
+            <a href="mailto:xirosgiorgos04@gmail.com" class="btn btn-dark"
+              >Get in touch</a
+            >
+            <a href="#projects" class="btn btn-outline">View projects</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="panel-row">
+            <span class="panel-label">Role</span>
+            <span class="panel-val">Web Developer</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label">WordPress</span>
+            <span class="panel-val">Sites &amp; E-shops</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label">Performance</span>
+            <span class="panel-val">Google Ads</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label">Automation</span>
+            <span class="panel-val">n8n &amp; AI Agents</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label">Status</span>
+            <span class="panel-val live">Open to work</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label">Location</span>
+            <span class="panel-val">Athens &middot; Remote</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="section reveal" id="experience">
+        <div class="s-label">Experience</div>
+        <div class="exp-list">
+          <div class="exp-row">
+            <div class="exp-meta">
+              <div class="exp-period">2025 &mdash; Present</div>
+              <span class="exp-tag">Current</span>
+            </div>
+            <div>
+              <div class="exp-role">Web Developer</div>
+              <div class="exp-company">DF Cyberstation</div>
+              <div class="exp-desc">
+                Ανέλαβα εξ αρχής τη δημιουργία και ανάπτυξη του WooCommerce
+                e-shop της εταιρείας, από την αρχιτεκτονική και την οργάνωση των
+                προϊόντων έως το SEO και την τεχνική βελτιστοποίηση για κατάλογο
+                περίπου 6.000 προϊόντων. Παράλληλα, σχεδιάζω και διαχειρίζομαι
+                καμπάνιες Google Search και Performance Max, καθώς και το social
+                media της επιχείρησης. Έχω αναπτύξει αυτοματισμούς μέσω n8n για
+                τη διαχείριση παραγγελιών, την παρακολούθηση αποθέματος και την
+                υποστήριξη B2B επικοινωνίας.
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-row">
+            <div class="exp-meta">
+              <div class="exp-period">Jul 2025 &mdash; Present</div>
+            </div>
+            <div>
+              <div class="exp-role">Data Entry Operator</div>
+              <div class="exp-company">
+                Cloudfin &middot; Austriacard Holdings
+              </div>
+              <div class="exp-desc">
+                Υπεύθυνος για την καταχώρηση και επαλήθευση δεδομένων σε
+                περιβάλλον SaaS με αυστηρά πρωτόκολλα ασφαλείας. Χειρισμός
+                ευαίσθητων πληροφοριών με ακρίβεια και συνέπεια.
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-row">
+            <div class="exp-meta">
+              <div class="exp-period">Oct 2024 &mdash; Apr 2025</div>
+            </div>
+            <div>
+              <div class="exp-role">Web Developer Intern</div>
+              <div class="exp-company">VALUE Marketing</div>
+              <div class="exp-desc">
+                Πρακτική άσκηση με έμφαση στην ανάπτυξη ιστοσελίδων σε
+                WordPress, χρησιμοποιώντας HTML, CSS και JavaScript. Συμμετοχή
+                σε πραγματικά projects digital marketing σε συνεργασία με την
+                ομάδα και τους πελάτες της εταιρείας.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="section reveal" id="skills">
+        <div class="s-label">Skills</div>
+        <div class="skills-cols">
+          <div>
+            <div class="skill-group-h">Development</div>
+            <div class="skill-row">
+              <span class="sn">WordPress</span>
+              <div class="st"><div class="sf" data-w="100"></div></div>
+              <span class="sp">100%</span>
+            </div>
+            <div class="skill-row">
+              <span class="sn">HTML / CSS</span>
+              <div class="st"><div class="sf" data-w="96"></div></div>
+              <span class="sp">96%</span>
+            </div>
+            <div class="skill-row">
+              <span class="sn">WooCommerce</span>
+              <div class="st"><div class="sf" data-w="90"></div></div>
+              <span class="sp">90%</span>
+            </div>
+            <div class="skill-row">
+              <span class="sn">SQL</span>
+              <div class="st"><div class="sf" data-w="70"></div></div>
+              <span class="sp">70%</span>
+            </div>
+            <div class="skill-row">
+              <span class="sn">PHP</span>
+              <div class="st"><div class="sf" data-w="55"></div></div>
+              <span class="sp">55%</span>
+            </div>
+            <div class="skill-row">
+              <span class="sn">JavaScript</span>
+              <div class="st"><div class="sf" data-w="40"></div></div>
+              <span class="sp">40%</span>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-h">Design &amp; Tools</div>
+            <div class="skill-row">
+              <span class="sn">Photoshop</span>
+              <div class="st"><div class="sf" data-w="90"></div></div>
+              <span class="sp">90%</span>
+            </div>
+            <div class="skill-row">
+              <span class="sn">Figma</span>
+              <div class="st"><div class="sf" data-w="80"></div></div>
+              <span class="sp">80%</span>
+            </div>
+            <div class="skill-row">
+              <span class="sn">GIMP</span>
+              <div class="st"><div class="sf" data-w="85"></div></div>
+              <span class="sp">85%</span>
+            </div>
+            <div class="skill-row">
+              <span class="sn">Canva</span>
+              <div class="st"><div class="sf" data-w="80"></div></div>
+              <span class="sp">80%</span>
+            </div>
+            <div class="skill-row">
+              <span class="sn">n8n / AI</span>
+              <div class="st"><div class="sf" data-w="75"></div></div>
+              <span class="sp">75%</span>
+            </div>
+          </div>
+        </div>
+        <div class="tags-row">
+          <span class="tag">WordPress</span>
+          <span class="tag">WooCommerce</span>
+          <span class="tag">PHP</span>
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">SQL</span>
+          <span class="tag">REST API</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Photoshop</span>
+          <span class="tag">n8n</span>
+          <span class="tag">Google Ads</span>
+          <span class="tag">Google Merchant</span>
+          <span class="tag">AI Agents</span>
+        </div>
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="section reveal" id="certifications">
+        <div class="s-label">Πιστοποιήσεις &amp; Σεμινάρια</div>
+        <div class="exp-list">
+          <div class="exp-row">
+            <div class="exp-meta">
+              <div class="exp-period">Ιούν 2026</div>
+              <span class="exp-tag">Πιστοποίηση</span>
+            </div>
+            <div>
+              <div class="exp-role">
+                Εφαρμογή AI στη Διαχείριση Επιχειρήσεων
+              </div>
+              <div class="exp-company">
+                ΔΥΠΑ &mdash; Δημόσια Υπηρεσία Απασχόλησης
+              </div>
+              <div class="exp-desc">
+                Πιστοποιημένο πρόγραμμα κατάρτισης με θέμα την αξιοποίηση
+                τεχνητής νοημοσύνης στις επιχειρηματικές λειτουργίες. Κάλυψε
+                εργαλεία AI, αυτοματισμούς και πρακτικές εφαρμογές σε πραγματικά
+                επιχειρηματικά σενάρια. Ολοκληρώθηκε με επίσημη πιστοποίηση.
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-row">
+            <div class="exp-meta">
+              <div class="exp-period">2024</div>
+              <span class="exp-tag">Πιστοποίηση</span>
+            </div>
+            <div>
+              <div class="exp-role">Βασικές Αρχές Ψηφιακού Μάρκετινγκ</div>
+              <div class="exp-company">Google &mdash; Digital Garage</div>
+              <div class="exp-desc">
+                Πιστοποιημένο πρόγραμμα κατάρτισης στις βασικές αρχές του
+                ψηφιακού μάρκετινγκ. Κάλυψε SEO, SEM, social media marketing,
+                analytics και στρατηγική περιεχομένου.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="wrap">
+      <div class="proj-shell reveal" id="projects">
+        <div class="proj-head">
+          <div class="proj-head-label">Projects</div>
+          <div class="proj-head-count">05 total</div>
+        </div>
+        <div class="proj-grid">
+          <div class="pc reveal d1">
+            <div class="pc-img">
+              <img
+                src="DF-CYBERSTATION.png"
+                onclick="openG(0)"
+                alt="DF Cyberstation"
+              /><span class="pc-badge">WooCommerce &middot; Live</span>
+            </div>
+            <div class="pc-body">
+              <div class="pc-name">DF Cyberstation</div>
+              <div class="pc-stack">
+                WordPress &middot; WooCommerce &middot; PHP &middot; REST API
+              </div>
+              <div class="pc-desc">
+                Πλήρης κατασκευή e-shop από μηδέν για επιχείρηση πώλησης,
+                επισκευής και αναβάθμισης hardware και software. Περιλαμβάνει
+                custom WooCommerce setup, αυτοματοποιημένα product feeds,
+                σύνδεση με Google Merchant Center και SEO βελτιστοποίηση για
+                κατάλογο περίπου 6.000 προϊόντων.
+              </div>
+              <a
+                class="pc-link"
+                href="https://dfcyberstation.com"
+                target="_blank"
+                >dfcyberstation.com &rarr;</a
+              >
+            </div>
+          </div>
+
+          <div class="pc reveal d2">
+            <div class="pc-img" style="background: #16161e">
+              <img
+                src="Agenzy.gr.png"
+                onclick="openG(1)"
+                alt="Agenzy.gr"
+              /><span class="pc-badge">SaaS &middot; AI &middot; Live</span>
+            </div>
+            <div class="pc-body">
+              <div class="pc-name">Agenzy.gr</div>
+              <div class="pc-stack">
+                WordPress &middot; WooCommerce &middot; n8n &middot; AI
+              </div>
+              <div class="pc-desc">
+                Πλατφόρμα SaaS που επιτρέπει στους χρήστες να αναθέσουν εργασίες
+                σε εξειδικευμένους AI agents, ο καθένας με διαφορετικό ρόλο:
+                copywriting, εξυπηρέτηση πελατών, ανάλυση δεδομένων και
+                αυτοματισμοί. Περιλαμβάνει custom σύστημα αυθεντικοποίησης,
+                δοκιμαστική περίοδο και subscription μοντέλο μέσω WooCommerce.
+              </div>
+              <a class="pc-link" href="https://agenzy.gr" target="_blank"
+                >agenzy.gr &rarr;</a
+              >
+            </div>
+          </div>
+
+          <div class="pc reveal d3">
+            <div class="pc-img">
+              <img
+                src="ReWebsite.png"
+                onclick="openG(2)"
+                alt="Restaurant Website"
+              /><span class="pc-badge">Case Study</span>
+            </div>
+            <div class="pc-body">
+              <div class="pc-name">Adachi.com</div>
+              <div class="pc-stack">
+                WordPress &middot; Astra &middot; PHP &middot; Custom Delivery
+              </div>
+              <div class="pc-desc">
+                Ιστοσελίδα εστιατορίου με ενσωματωμένο σύστημα παραγγελιών για
+                delivery. Responsive σχεδιασμός με έμφαση στη διαισθητική
+                πλοήγηση και τη μετατροπή επισκεπτών σε παραγγελίες.
+              </div>
+            </div>
+          </div>
+
+          <div class="pc reveal">
+            <div class="pc-img">
+              <img
+                src="spitologio1.png"
+                onclick="openG(3)"
+                alt="Spitologio"
+              /><span class="pc-badge">Live</span>
+            </div>
+            <div class="pc-body">
+              <div class="pc-name">Spitologio</div>
+              <div class="pc-stack">
+                WordPress &middot; Custom Components &middot; Maps API
+              </div>
+              <div class="pc-desc">
+                Marketplace για φοιτητική στέγαση με διαδραστικούς χάρτες,
+                προχωρημένα φίλτρα αναζήτησης και διαχωρισμό ρόλων μεταξύ
+                ιδιοκτητών και ενοικιαστών, κατασκευασμένο εξ ολοκλήρου με
+                custom WordPress components.
+              </div>
+            </div>
+          </div>
+
+          <div class="pc reveal">
+            <div class="pc-img">
+              <img
+                src="WeathApp5.png"
+                onclick="openG(4)"
+                alt="Weather App"
+              /><span class="pc-badge">UI/UX &middot; Figma</span>
+            </div>
+            <div class="pc-body">
+              <div class="pc-name">Weather App Prototype</div>
+              <div class="pc-stack">Figma &middot; UI/UX Design</div>
+              <div class="pc-desc">
+                Prototype εφαρμογής καιρού σχεδιασμένο στο Figma. Εστιάζει στη
+                διαισθητική πλοήγηση, τη δυναμική παρουσίαση δεδομένων και αρχές
+                responsive σχεδιασμού.
+              </div>
+            </div>
+          </div>
+
+          <div class="pc-empty">More coming soon</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- ABOUT -->
+      <div class="section reveal" id="about">
+        <div class="s-label">About</div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              Με σπουδές στην <strong>Πληροφορική</strong> και συνεχή
+              εξειδίκευση μέσω online courses και πρακτικής εμπειρίας, εστιάζω
+              στην ανάπτυξη WordPress sites και e-shops που συνδυάζουν
+              λειτουργικότητα και αισθητική.
+            </p>
+            <p>
+              Έχω παρακολουθήσει σειρά σεμιναρίων, με πιο πρόσφατο το
+              πιστοποιημένο πρόγραμμα της <strong>ΔΥΠΑ</strong> με θέμα
+              <strong>«Εφαρμογή AI στη Διαχείριση Επιχειρήσεων»</strong>.
+            </p>
+            <p>
+              Έχω εμπειρία σε custom WordPress themes και plugins,
+              <strong>WooCommerce</strong>, REST API integrations, αυτοματισμούς
+              μέσω n8n και διαχείριση διαφημιστικών καμπανιών Google. Προσεγγίζω
+              κάθε project με προσοχή στη λεπτομέρεια και γνώμονα την εμπειρία
+              του χρήστη.
+            </p>
+            <p>
+              Βρίσκομαι στην <strong>Αθήνα</strong> και δέχομαι προτάσεις για
+              freelance συνεργασίες, είτε onsite είτε εξ αποστάσεως.
+            </p>
+          </div>
+          <div class="about-info">
+            <div class="ai-row">
+              <div class="ai-label">Status</div>
+              <div class="ai-val live">Open to work</div>
+            </div>
+            <div class="ai-row">
+              <div class="ai-label">Location</div>
+              <div class="ai-val">Athens, Greece</div>
+            </div>
+            <div class="ai-row">
+              <div class="ai-label">Mode</div>
+              <div class="ai-val">Onsite &middot; Remote</div>
+            </div>
+            <div class="ai-row">
+              <div class="ai-label">Languages</div>
+              <div class="ai-val">Greek &middot; English</div>
+            </div>
+            <div class="ai-row">
+              <div class="ai-label">Education</div>
+              <div class="ai-val">Πληροφορική</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="contact-card reveal" id="contact">
+        <div>
+          <div class="contact-h">Let&rsquo;s<br /><em>work together.</em></div>
+          <div class="contact-sub">
+            Ανοιχτός σε freelance projects, collaborations ή full-time θέσεις.
+            Μη διστάσεις να επικοινωνήσεις — απαντώ εντός 24 ωρών.
+          </div>
+          <div class="c-rows">
+            <div class="c-row">
+              <span class="c-lbl">Email</span
+              ><a class="c-val" href="mailto:xirosgiorgos04@gmail.com"
+                >xirosgiorgos04@gmail.com</a
+              >
+            </div>
+            <div class="c-row">
+              <span class="c-lbl">Phone</span
+              ><a class="c-val" href="tel:6974762692">697 476 2692</a>
+            </div>
+            <div class="c-row">
+              <span class="c-lbl">Location</span
+              ><span class="c-val" style="color: rgba(243, 239, 232, 0.25)"
+                >Athens, Greece</span
+              >
+            </div>
+          </div>
+          <div class="c-socials">
+            <a
+              class="soc"
+              href="https://gr.linkedin.com/in/giorgosxiros"
+              target="_blank"
+              >LinkedIn &rarr;</a
+            >
+            <a
+              class="soc"
+              href="https://www.instagram.com/giorgos_xiros/"
+              target="_blank"
+              >Instagram &rarr;</a
+            >
+          </div>
+        </div>
+        <div class="contact-right">
+          <a class="cta-primary" href="mailto:xirosgiorgos04@gmail.com">
+            <div class="cta-p-label"></div>
+            <div class="cta-p-val">xirosgiorgos04@gmail.com</div>
+          </a>
+          <a class="cta-sec" href="tel:6974762692">697 476 2692</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="fl">GIORGOS XIROS<span>.</span> &middot; Web Developer</div>
+        <div class="fr">&copy; 2026 &middot; Athens, Greece</div>
+      </div>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div class="lb" id="lb">
+      <button class="lb-x" onclick="closeLb()">&#10005;</button>
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-ctrl">
+        <button onclick="prevImg()">&larr; Prev</button>
+        <button onclick="nextImg()">Next &rarr;</button>
+      </div>
+      <div class="lb-n" id="lbN"></div>
+    </div>
+
+    <script>
+      function openD() {
+        document.getElementById("drawer").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeD() {
+        document.getElementById("drawer").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      const galleries = [
+        ["DF-CYBERSTATION.png", "DF-CYBERSTATION-SHOP.png"],
+        [
+          "Agenzy.gr.png",
+          "AgenzyAlex.png",
+          "AgenzyEthan.png",
+          "AgenzyLeo.png",
+          "AlexLogic.png",
+          "EthanLogic.png",
+          "LeoLogic.png",
+        ],
+        ["ReWebsite.png", "ResWebsite.png"],
+        ["spitologio1.png", "spitologio2.png", "spitologio3.png"],
+        [
+          "WeathApp.png",
+          "WeathApp2.png",
+          "WeathApp3.png",
+          "WeathApp4.png",
+          "WeathApp5.png",
+          "WeathApp6.png",
+        ],
+      ];
+      let cur = [],
+        idx = 0;
+      function openG(i) {
+        cur = galleries[i];
+        idx = 0;
+        upd();
+        document.getElementById("lb").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeLb() {
+        document.getElementById("lb").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function nextImg() {
+        idx = (idx + 1) % cur.length;
+        upd();
+      }
+      function prevImg() {
+        idx = (idx - 1 + cur.length) % cur.length;
+        upd();
+      }
+      function upd() {
+        document.getElementById("lbImg").src = cur[idx];
+        document.getElementById("lbN").textContent =
+          idx + 1 + " / " + cur.length;
+      }
+      document.getElementById("lb").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("lb")) closeLb();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!document.getElementById("lb").classList.contains("open")) return;
+        if (e.key === "ArrowRight") nextImg();
+        if (e.key === "ArrowLeft") prevImg();
+        if (e.key === "Escape") closeLb();
+      });
+      const obs = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("vis");
+          }),
+        { threshold: 0.05 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+      const bObs = new IntersectionObserver(
+        (es) => {
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target
+                .querySelectorAll(".sf")
+                .forEach((b) => (b.style.width = b.dataset.w + "%"));
+              bObs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll("#skills").forEach((el) => bObs.observe(el));
+    </script>
+  </body>
+</html>
